@@ -15,6 +15,7 @@
         android:layout_marginTop="133dp"
         android:layout_marginEnd="126dp"
         android:text="@string/Insertar_Producto"
+        android:textSize="24sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvGestorProductos" />
@@ -28,6 +29,7 @@
         android:layout_marginEnd="136dp"
         android:layout_marginBottom="242dp"
         android:text="@string/Ver_Productos"
+        android:textSize="24sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -41,6 +43,7 @@
         android:layout_marginTop="92dp"
         android:layout_marginEnd="142dp"
         android:text="@string/Gestor_Productos"
+        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val BASE_URL = "https://api.restful-api.dev/"
         const val DATABASE_NAME= "productos_database"
+        const val MESSAGE = "Has pulsado"
     }
 
     private val database: ProductosDatabase by lazy {
@@ -51,7 +52,9 @@ class MainActivity : AppCompatActivity() {
 
         tvMenu.setOnClickListener {
             val intent = Intent(this, GestorProductos::class.java)
+            startActivity(intent)
         }
+
         comprobarDatos()
     }
 
@@ -136,7 +139,7 @@ class MainActivity : AppCompatActivity() {
     private suspend fun insertarDatosDePruebaLocal() {
         val listaMock = listOf(
             ProductosEntity(id = 1, name = "Google Pixel 6 Pro", data = "Cloudy White and 128GB"),
-            ProductosEntity(id = 2, name = "Apple iPhone 12 Mini, 256GB, Blue", data = "null")
+            ProductosEntity(id = 2, name = "Apple iPhone 12 Mini, 256GB, Blue", data = "null"),
         )
 
         database.productosDao().insertAll(listaMock)
