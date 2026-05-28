@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">examen</string>
+    <string name="Nombre_Usuario" translatable="false">Usuario</string>
+    <string name="Contraseña" translatable="false">Contraseña</string>
+    <string name="Entrar" translatable="false">Entrar</string>
+    <string name="Pantalla_Login" translatable="false">Pantalla de Login</string>
+    <string name="Menu" translatable="false">Menu</string>
+    <string name="Gestor_Productos" translatable="false">Gestor de Productos</string>
+    <string name="Insertar_Producto" translatable="false">Insertar Producto</string>
+    <string name="Ver_Productos" translatable="false">Ver Productos</string>
+    <string name="Data">Data</string>
+    <string name="Name">Name</string>
+    <string name="Nombre_Producto" translatable="false">Nombre</string>
+    <string name="Descripcion_Producto" translatable="false">Descripcion</string>
+    <string name="Insertar" translatable="false">Insertar</string>
+</resources>

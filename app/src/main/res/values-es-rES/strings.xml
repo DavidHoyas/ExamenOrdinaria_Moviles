@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">examen</string>
+    <string name="Data">Dato</string>
+    <string name="Name">Nombre</string>
+</resources>
