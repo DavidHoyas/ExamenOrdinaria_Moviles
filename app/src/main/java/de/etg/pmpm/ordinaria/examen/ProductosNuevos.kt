@@ -25,5 +25,10 @@ class ProductosNuevos : AppCompatActivity() {
             val intent = Intent(this, GestorProductos::class.java)
             startActivity(intent)
         }
+        insertarProductos()
+    }
+
+    private fun insertarProductos() {
+
     }
 }
