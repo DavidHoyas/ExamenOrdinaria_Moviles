@@ -8,26 +8,31 @@ import androidx.recyclerview.widget.RecyclerView
 import de.etg.pmpm.ordinaria.examen.database.ProductosEntity
 
 class ProductosAdapter (
-    private var lista : List<ProductosEntity>): RecyclerView.Adapter<ProductosAdapter.ViewHolder>() {
+    private var lista : List<ProductosEntity>,
+    private val onClick: (ProductosEntity) -> Unit // Añadimos el listener
+): RecyclerView.Adapter<ProductosAdapter.ViewHolder>() {
+
     inner class ViewHolder(view: View): RecyclerView.ViewHolder(view) {
         val tvName: TextView = view.findViewById(R.id.tvName)
         val tvData: TextView = view.findViewById(R.id.tvData)
 
+        fun bind(producto: ProductosEntity) {
+            tvName.text = producto.name
+            tvData.text = producto.data
+            itemView.setOnClickListener { onClick(producto) }
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context).inflate(R.layout.item_producto, parent, false)
         return ViewHolder(view)
-
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val producto = lista[position]
-        holder.tvName.text = producto.name
-        holder.tvData.text = producto.data
+        holder.bind(lista[position])
     }
 
-    override fun getItemCount(): Int= lista.size
+    override fun getItemCount(): Int = lista.size
 
     fun actualizarProductos(nuevaLista: List<ProductosEntity>) {
         lista = nuevaLista

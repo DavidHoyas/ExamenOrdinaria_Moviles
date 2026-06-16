@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Button
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -59,7 +60,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupRecyclerView() {
-        productosAdapter = ProductosAdapter(emptyList())
+        productosAdapter = ProductosAdapter(emptyList()) { producto ->
+            Toast.makeText(this, "Seleccionado: ${producto.name}", Toast.LENGTH_SHORT).show()
+        }
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.adapter = productosAdapter
     }
@@ -112,7 +115,7 @@ class MainActivity : AppCompatActivity() {
                         ProductosEntity(
                             id = 0,
                             name = p.name ?: "nombre",
-                            data = p.data ?: "data"
+                            data = p.data?.toString() ?: "data"
                         )
                     }
                     database.productosDao().insertAll(productosParaBD)
@@ -131,22 +134,7 @@ class MainActivity : AppCompatActivity() {
                 withContext(Dispatchers.Main) {
                     Log.d("MainActivity", "Error : ${e.message}")
                 }
-                insertarDatosDePruebaLocal()
             }
-        }
-    }
-
-    private suspend fun insertarDatosDePruebaLocal() {
-        val listaMock = listOf(
-            ProductosEntity(id = 1, name = "Google Pixel 6 Pro", data = "Cloudy White and 128GB"),
-            ProductosEntity(id = 2, name = "Apple iPhone 12 Mini, 256GB, Blue", data = "null"),
-        )
-
-        database.productosDao().insertAll(listaMock)
-        val productosBD = database.productosDao().getAll()
-        withContext(Dispatchers.Main) {
-            Log.d("MainActivity", "Mostrando datos del Array de prueba")
-            productosAdapter.actualizarProductos(productosBD)
         }
     }
 }

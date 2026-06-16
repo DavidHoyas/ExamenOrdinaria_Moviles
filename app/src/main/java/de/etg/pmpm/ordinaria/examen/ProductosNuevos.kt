@@ -1,34 +1,53 @@
 package de.etg.pmpm.ordinaria.examen
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import androidx.activity.enableEdgeToEdge
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
+import de.etg.pmpm.ordinaria.examen.database.ProductosDatabase
+import de.etg.pmpm.ordinaria.examen.database.ProductosEntity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ProductosNuevos : AppCompatActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_productos_nuevos)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
 
-        val tvInsertar = findViewById<Button>(R.id.tvInsertar)
-
-        tvInsertar.setOnClickListener {
-            val intent = Intent(this, GestorProductos::class.java)
-            startActivity(intent)
-        }
-        insertarProductos()
+    private val database: ProductosDatabase by lazy {
+        Room.databaseBuilder(applicationContext, ProductosDatabase::class.java, "productos_database").build()
     }
 
-    private fun insertarProductos() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_productos_nuevos)
 
+        val etNombre = findViewById<EditText>(R.id.tvNombreProducto)
+        val etDescripcion = findViewById<EditText>(R.id.tvDescripcionProducto)
+        val btnInsertar = findViewById<Button>(R.id.tvInsertar)
+
+        btnInsertar.setOnClickListener {
+            val nombre = etNombre.text.toString()
+            val descripcion = etDescripcion.text.toString()
+
+            if (nombre.isNotEmpty() && descripcion.isNotEmpty()) {
+                insertarProducto(nombre, descripcion)
+            } else {
+                Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun insertarProducto(nombre: String, descripcion: String) {
+        lifecycleScope.launch(Dispatchers.IO) {
+            val nuevoProducto = ProductosEntity(name = nombre, data = descripcion)
+            database.productosDao().insertAll(listOf(nuevoProducto))
+
+            withContext(Dispatchers.Main) {
+                Toast.makeText(this@ProductosNuevos, "Producto insertado", Toast.LENGTH_SHORT).show()
+                finish() // Volver atrás
+            }
+        }
     }
 }
